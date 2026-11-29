@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' sorter: data:; media-src sorter:; frame-src sorter:; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>One by One</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section id="welcome" class="screen">
+    <div class="welcome-box">
+        <h1>One by One</h1>
+        <p>Pick a folder and organize its contents one item at a time.</p>
+        <button id="btn-choose" class="btn primary big">Choose folder...</button>
+        <p class="muted small">Deleted items always go to the Recycle Bin. No file is ever overwritten.</p>
+    </div>
+</section>
+
+<section id="workspace" class="screen hidden">
+    <header class="topbar">
+        <div class="root-info">
+            <span class="root-label">Folder</span>
+            <span id="root-path" class="root-path"></span>
+        </div>
+        <div class="progress">
+            <div class="progress-text"><span id="progress-text"></span></div>
+            <div class="progress-bar"><div id="progress-fill"></div></div>
+        </div>
+        <div class="topbar-actions">
+            <button id="btn-journal" class="btn ghost" title="Show the operations log">Log</button>
+            <button id="btn-change" class="btn ghost" title="Ctrl+O">Change folder</button>
+        </div>
+    </header>
+
+    <main class="layout">
+        <section class="preview-pane">
+            <div class="item-header">
+                <div id="item-icon" class="item-icon"></div>
+                <div class="item-titles">
+                    <div id="item-name" class="item-name"></div>
+                    <div id="item-meta" class="item-meta"></div>
+                </div>
+                <button id="btn-reveal" class="btn ghost small" title="Show in File Explorer">Show in Explorer</button>
+            </div>
+            <div id="preview" class="preview"></div>
+        </section>
+
+        <aside class="side">
+            <div class="panel">
+                <label for="dest-input" class="panel-title">Move to subfolder</label>
+                <div class="combo">
+                    <input id="dest-input" type="text" autocomplete="off" spellcheck="false" placeholder="Subfolder name...">
+                    <ul id="suggestions" class="suggestions hidden" role="listbox"></ul>
+                </div>
+                <div id="dest-hint" class="hint"></div>
+                <button id="btn-move" class="btn primary wide" disabled>Move <kbd>Enter</kbd></button>
+                <div id="recent" class="recent"></div>
+            </div>
+
+            <div class="panel actions">
+                <button id="btn-prev" class="btn">Previous <kbd>&larr;</kbd></button>
+                <button id="btn-skip" class="btn">Skip <kbd>&rarr;</kbd></button>
+                <button id="btn-trash" class="btn danger">Delete <kbd>Del</kbd></button>
+                <button id="btn-undo" class="btn" disabled>Undo move <kbd>Ctrl+Z</kbd></button>
+            </div>
+
+            <div class="panel history-panel">
+                <div class="panel-title">History</div>
+                <ol id="history" class="history"></ol>
+            </div>
+        </aside>
+    </main>
+</section>
+
+<section id="done" class="screen hidden">
+    <div class="welcome-box">
+        <h1>Done</h1>
+        <p id="done-summary"></p>
+        <div class="done-actions">
+            <button id="btn-review-skipped" class="btn primary">Review skipped</button>
+            <button id="btn-done-undo" class="btn">Undo last move</button>
+            <button id="btn-done-change" class="btn">Choose another folder</button>
+        </div>
+    </div>
+</section>
+
+<dialog id="conflict" class="dialog">
+    <form method="dialog">
+        <h2>Name already taken</h2>
+        <p id="conflict-text"></p>
+        <div class="dialog-actions">
+            <button value="cancel" class="btn">Cancel <kbd>Esc</kbd></button>
+            <button value="rename" class="btn primary" id="conflict-ok">Keep both <kbd>Enter</kbd></button>
+        </div>
+    </form>
+</dialog>
+
+<div id="toasts" class="toasts"></div>
+
+<script src="renderer.js"></script>
+</body>
+</html>

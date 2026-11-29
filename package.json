@@ -1,0 +1,33 @@
+{
+  "name": "one-by-one",
+  "productName": "One by One",
+  "version": "1.0.0",
+  "description": "Sort files and folders one by one, with previews",
+  "main": "src/main/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "dist": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.onebyone.app",
+    "productName": "One by One",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.ico",
+      "artifactName": "One-by-One-${version}-portable.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^44.4.5",
+    "electron-builder": "^26.0.0"
+  }
+}
